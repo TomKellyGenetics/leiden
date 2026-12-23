@@ -23,7 +23,7 @@ run_bipartite_partitioning <- function(py_graph,
                                        n_iterations = 2L,
                                        max_comm_size = 0L){
   # disable printing numerals in scientific notation
-  oo <- options(scipen = 100000000000)
+  oo <- options(scipen = 999)
   # restore options when function terminates
   on.exit(options(oo))
 
@@ -92,7 +92,7 @@ degree_as_node_size = TRUE,
 legacy = FALSE
 ) {
   # disable printing numerals in scientific notation
-  oo <- options(scipen = 100000000000)
+  oo <- options(scipen = 999)
   # restore options when function terminates
   on.exit(options(oo))
 
@@ -299,7 +299,7 @@ degree_as_node_size = TRUE,
 legacy = FALSE
 ) {
   # disable printing numerals in scientific notation
-  oo <- options(scipen = 100000000000)
+  oo <- options(scipen = 999)
   # restore options when function terminates
   on.exit(options(oo))
 

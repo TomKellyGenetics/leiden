@@ -203,3 +203,35 @@ test_that("run consistent results bewteen igraph and reticulate legacy mode with
                        resolution_parameter = 0.5)
   expect_true(all(table(partition, partition2) %in% c(0, 100)))
 })
+
+test_that("leiden succeeds with valid scipen option in R >= 4.5.0 and restores scipen", {
+  old_scipen <- options(scipen = 0)
+  on.exit(options(old_scipen), add = TRUE)
+
+  if (!modules) {
+    testthat::local_mocked_bindings(import = function(...) NULL, .package = "reticulate")
+    testthat::local_mocked_bindings(import = function(...) NULL, .package = "leiden")
+  }
+
+  ring_graph <- igraph::make_ring(10)
+  partition_igraph <- leiden(ring_graph,
+                             partition_type = "ModularityVertexPartition",
+                             seed = 42L)
+  expect_length(partition_igraph, 10)
+  expect_equal(getOption("scipen"), 0)
+
+  adj_sparse <- igraph::as_adjacency_matrix(ring_graph, sparse = TRUE)
+  partition_sparse <- suppressWarnings(
+    leiden(adj_sparse,
+           partition_type = "ModularityVertexPartition",
+           seed = 42L)
+  )
+  expect_length(partition_sparse, 10)
+  expect_equal(getOption("scipen"), 0)
+
+  partition_list <- leiden(list(ring_graph),
+                           partition_type = "ModularityVertexPartition",
+                           seed = 42L)
+  expect_length(partition_list, 10)
+  expect_equal(getOption("scipen"), 0)
+})
