@@ -131,7 +131,7 @@ leiden.matrix <- function(object,
                           legacy = FALSE
 ) {
     # disable printing numerals in scientific notation
-    oo <- options(scipen = 100000000000)
+    oo <- options(scipen = 999)
     # restore options when function terminates
     on.exit(options(oo))
 
@@ -211,7 +211,7 @@ leiden.Matrix <- function(object,
     partition_type <- match.arg(partition_type)
 
     # disable printing numerals in scientific notation
-    oo <- options(scipen = 100000000000)
+    oo <- options(scipen = 999)
     # restore options when function terminates
     on.exit(options(oo))
 
@@ -267,7 +267,7 @@ leiden.list <- function(object,
                         legacy = FALSE
 ) {
     # disable printing numerals in scientific notation
-    oo <- options(scipen = 100000000000)
+    oo <- options(scipen = 999)
     # restore options when function terminates
     on.exit(options(oo))
 
@@ -363,7 +363,7 @@ leiden.igraph <- function(object,
     partition_type <- match.arg(partition_type)
 
     # disable printing numerals in scientific notation
-    oo <- options(scipen = 100000000000)
+    oo <- options(scipen = 999)
     # restore options when function terminates
     on.exit(options(oo))
 
